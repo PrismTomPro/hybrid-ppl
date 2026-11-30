@@ -180,7 +180,7 @@ const s = (id, scheme, options, sets, repMin, repMax, extra = {}) => ({ id, sche
 const main = (id, options, repMin, repMax, backoff) => s(id, 'main', options, 1, repMin, repMax, { rpeTop: true, backoff: { pct: 0.9, ...backoff } });
 
 export const DAYS = [
-  { id: 'legs', name: 'Legs', tag: 'heavy', weekday: 0, slots: [
+  { id: 'legs', name: 'Legs', tag: 'heavy', pos: 0, slots: [
     main('legs-squat', ['back-squat', 'hack-squat', 'smith-squat', 'safety-bar-squat'], 4, 6, { sets: 2, repMin: 6, repMax: 8 }),
     s('legs-curl', 'double', ['seated-leg-curl', 'lying-leg-curl', 'assisted-nordic-curl', 'single-leg-machine-curl'], 3, 8, 10),
     s('legs-press', 'double', ['leg-press', 'hack-squat', 'pendulum-squat', 'belt-squat'], 3, 8, 10),
@@ -189,7 +189,7 @@ export const DAYS = [
     s('legs-calf', 'double', ['standing-calf-raise', 'leg-press-calf-press', 'seated-calf-raise', 'smith-calf-raise'], 3, 10, 12),
     s('legs-core', 'double', ['hanging-leg-raise', 'roman-chair-leg-raise', 'decline-reverse-crunch', 'captains-chair-raise'], 3, 10, 15),
   ] },
-  { id: 'push', name: 'Push', tag: 'heavy', weekday: 1, slots: [
+  { id: 'push', name: 'Push', tag: 'heavy', pos: 1, slots: [
     main('push-incline', ['low-incline-barbell-press', 'low-incline-smith-press', 'heavy-flat-db-press', 'incline-machine-press'], 4, 6, { sets: 2, repMin: 6, repMax: 8 }),
     s('push-db', 'double', ['flat-db-press', 'machine-chest-press', 'low-incline-db-press', 'low-incline-smith-press'], 3, 8, 10),
     s('push-lateral', 'double', ['cable-lateral-raise', 'db-lateral-raise', 'machine-lateral-raise', 'lean-away-db-raise'], 3, 12, 15),
@@ -198,7 +198,7 @@ export const DAYS = [
     s('push-ohext', 'double', ['overhead-cable-triceps-extension', 'seated-db-french-press', 'ez-overhead-extension', 'single-arm-overhead-cable-extension'], 3, 10, 12),
     s('push-core', 'double', ['cable-crunch', 'weighted-decline-crunch', 'machine-crunch', 'kneeling-band-crunch'], 3, 10, 12),
   ] },
-  { id: 'kbA', name: 'Kettlebell A', tag: 'strength + core', weekday: 2, run: true, slots: [
+  { id: 'kbA', name: 'Kettlebell A', tag: 'strength + core', pos: 2, slots: [
     s('kba-press', 'kb', ['double-kb-clean-press', 'single-arm-kb-press', 'kb-bottoms-up-press', 'seated-db-press'], 5, 5, 5),
     s('kba-tgu', 'kb', ['turkish-get-up', 'half-get-up', 'kb-arm-bar'], 3, 2, 2, { perSide: true }),
     s('kba-carry', 'carry', ['suitcase-carry', 'single-arm-front-rack-carry', 'single-arm-overhead-carry'], 4, 40, 40, { unit: 'yd' }),
@@ -208,7 +208,8 @@ export const DAYS = [
     s('kba-curl', 'double', ['cable-curl', 'ez-bar-curl', 'db-curl', 'kb-curl'], 3, 10, 12, { superset: 'A1' }),
     s('kba-ohext', 'double', ['single-arm-overhead-cable-extension', 'kb-skull-crusher', 'db-overhead-extension', 'rope-overhead-extension'], 3, 10, 12, { superset: 'A2' }),
   ] },
-  { id: 'pull', name: 'Pull', tag: 'heavy', weekday: 3, slots: [
+  { id: 'restRun', name: 'Rest + Run', tag: 'recovery run', pos: 3, run: true, bg: 'run', slots: [] },
+  { id: 'pull', name: 'Pull', tag: 'heavy', pos: 4, slots: [
     main('pull-deadlift', ['conventional-deadlift', 'trap-bar-deadlift', 'sumo-deadlift', 'block-pull'], 3, 5, { sets: 2, repMin: 5, repMax: 5 }),
     s('pull-pullup', 'double', ['weighted-pull-up', 'lat-pulldown', 'weighted-chin-up', 'machine-pulldown'], 3, 6, 8),
     s('pull-row', 'double', ['chest-supported-row', 'seal-row', 'cable-row', 'single-arm-machine-row'], 3, 8, 10),
@@ -218,7 +219,7 @@ export const DAYS = [
     s('pull-hammer', 'double', ['hammer-curl', 'rope-hammer-curl', 'cross-body-hammer-curl', 'reverse-grip-ez-curl'], 2, 10, 12),
     s('pull-pallof', 'double', ['pallof-press', 'half-kneeling-pallof', 'cable-anti-rotation-hold', 'landmine-anti-rotation'], 3, 10, 12, { perSide: true }),
   ] },
-  { id: 'arms', name: 'Shoulders & Arms', tag: 'arms first', weekday: 4, slots: [
+  { id: 'arms', name: 'Shoulders & Arms', tag: 'arms first', pos: 5, slots: [
     s('arms-preacher', 'double', ['ez-preacher-curl', 'machine-preacher-curl', 'single-arm-db-preacher', 'spider-curl'], 3, 8, 12),
     s('arms-skull', 'double', ['ez-skull-crusher', 'cable-skull-crusher', 'db-skull-crusher', 'smith-jm-press'], 3, 10, 12),
     s('arms-press', 'double', ['seated-db-shoulder-press', 'machine-shoulder-press', 'standing-barbell-press', 'arnold-press'], 3, 8, 10),
@@ -228,7 +229,7 @@ export const DAYS = [
     s('arms-rear', 'double', ['rear-delt-cable-flye', 'reverse-pec-deck', 'face-pull', 'chest-supported-rear-delt-raise'], 3, 12, 15),
     s('arms-chop', 'double', ['cable-woodchop-high-low', 'cable-woodchop-low-high', 'landmine-rotation', 'half-kneeling-cable-chop'], 3, 10, 12, { perSide: true }),
   ] },
-  { id: 'kbB', name: 'Kettlebell B', tag: 'power', weekday: 5, slots: [
+  { id: 'kbB', name: 'Kettlebell B', tag: 'power', pos: 6, slots: [
     s('kbb-swing', 'kb', ['one-arm-kb-swing', 'two-hand-kb-swing', 'double-kb-swing', 'hip-hinge-cable-pull-through'], 10, 10, 10),
     s('kbb-snatch', 'kb', ['kb-snatch', 'kb-high-pull', 'single-arm-db-snatch', 'kb-clean-push-press'], 5, 5, 5, { perSide: true }),
     s('kbb-clean', 'kb', ['double-kb-clean', 'single-arm-kb-clean', 'kb-dead-clean', 'db-hang-clean'], 5, 3, 3),
@@ -237,7 +238,7 @@ export const DAYS = [
     s('kbb-curl', 'double', ['machine-preacher-curl', 'kb-curl', 'spider-curl', 'cable-curl'], 3, 10, 12, { superset: 'A1' }),
     s('kbb-kickback', 'double', ['cable-kickback', 'kb-kickback', 'rope-pressdown', 'db-kickback'], 3, 12, 15, { superset: 'A2' }),
   ] },
-  { id: 'rest', name: 'Rest', tag: 'recover', weekday: 6, slots: [] },
+  { id: 'rest', name: 'Rest', tag: 'full rest', pos: 7, slots: [] },
 ];
 
 export const dayById = id => DAYS.find(d => d.id === id);

@@ -1,5 +1,5 @@
 // Small UI helpers shared by screens.
-import { addDays } from '../week.js';
+import { addDays, weekdayOf } from '../week.js';
 
 export function toast(text) {
   const t = document.createElement('div');
@@ -54,5 +54,5 @@ export function parseTime(text) {
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const shortDate = iso => `${MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
-export const dayLabel = (ws, weekday) => `${DOW[weekday]} ${shortDate(addDays(ws, weekday))}`;
+export const dayLabel = (cs, pos) => { const d = addDays(cs, pos); return `${DOW[weekdayOf(d)]} ${shortDate(d)}`; };
 export const DOW_SHORT = DOW;

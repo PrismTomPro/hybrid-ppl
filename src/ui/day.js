@@ -3,7 +3,7 @@ import { EXERCISES, dayById, resolveExercise } from '../program.js';
 import { all, put, getMeta, setMeta, getOrCreateWorkout, uid } from '../db.js';
 import { lastSession, lastVariant, lastRunAtDistance, upsertEntry } from '../history.js';
 import { mainTarget, doubleTarget, kbTarget, setBadge, rangeNote, e1rm, roundTo } from '../progression.js';
-import { blockWeek, isDeload, runTarget, todayIso, weekStart } from '../week.js';
+import { blockCycle, cycleStart, isDeload, runTarget, todayIso } from '../week.js';
 import { computeXp, levelInfo } from '../xp.js';
 import { toast, burst, buzz, fmtTime, parseTime, dayLabel, sheet, shortDate } from './shared.js';
 import { openSwap } from './swap.js';
@@ -162,15 +162,15 @@ export async function renderDay(root, { weekStart: ws, dayId }, opts = {}) {
   if (!day || !ws) { location.hash = '#/'; return; }
   const today = todayIso();
   let meta = await getMeta();
-  if (!meta.blockStart) meta = await setMeta({ blockStart: weekStart(today) });
-  const bw = blockWeek(meta.blockStart, ws), deload = isDeload(bw);
-  let workout = day.slots.length ? await getOrCreateWorkout(ws, dayId, today, bw) : null;
+  if (!meta.blockStart) meta = await setMeta({ blockStart: today });
+  const bw = blockCycle(meta.blockStart, ws), deload = isDeload(bw);
+  let workout = day.slots.length || day.run ? await getOrCreateWorkout(ws, dayId, today, bw) : null;
   const [entries, runs, walks, workouts] = await Promise.all([all('sets'), all('runs'), all('walks'), all('workouts')]);
   const cur = workout ? entries.filter(e => e.workoutId === workout.id) : [];
   const slots = day.slots.map(sl => buildSlot(sl, entries, cur, workout, meta, deload));
   slots.forEach(s => { s.strip = stripText(s, entries, deload); });
   const total = slots.reduce((n, s) => n + s.rows.length, 0), done = slots.reduce((n, s) => n + s.rows.filter(r => r.entry).length, 0);
-  const isThisWeek = ws === weekStart(today);
+  const isThisWeek = ws === cycleStart(meta.blockStart, today);
   const runIdx = day.run && workout ? slots.length : -1;
   const count = slots.length + (runIdx >= 0 ? 1 : 0);
   const key = `${ws}/${dayId}`;
@@ -185,12 +185,12 @@ export async function renderDay(root, { weekStart: ws, dayId }, opts = {}) {
   if (runIdx >= 0) series.push(runHtml(runIdx, view.open === runIdx, bw, runs, workout));
 
   root.innerHTML = `<div class="wtop"><button class="back" data-a="home" aria-label="Back to week">${ICON.left}</button>
-      <span id="clock" class="clock">${fmtTime(elapsed(workout) / 1000)}</span>${workout ? `<span class="sep"></span><span>Set ${Math.min(done + 1, total)}/${total}</span>` : ''}
+      <span id="clock" class="clock">${fmtTime(elapsed(workout) / 1000)}</span>${workout ? `<span class="sep"></span><span>${total ? `Set ${Math.min(done + 1, total)}/${total}` : 'Run day'}</span>` : ''}
       ${workout ? `<button class="endbtn" data-a="${workout.completedAt ? 'home' : 'finish'}">${workout.completedAt ? 'Done ✓' : 'End workout'}</button>` : ''}</div>
     <div class="wprog"><i style="width:${total ? (done / total) * 100 : 0}%"></i></div>
-    <div class="wtitle"><b>${day.name}</b> · Week ${bw}${deload ? ' · deload' : ''} · ${dayLabel(ws, day.weekday)}${workout?.completedAt ? ' · <span class="ok">completed</span>' : ''}</div>
+    <div class="wtitle"><b>${day.name}</b> · Cycle ${bw}${deload ? ' · deload' : ''} · ${dayLabel(ws, day.pos)}${workout?.completedAt ? ' · <span class="ok">completed</span>' : ''}</div>
     ${series.join('')}
-    ${!day.slots.length ? '<section class="ser"><div class="serlbl">REST DAY</div><div class="muted" style="padding:4px 0 8px">Walk, stretch, eat well and sleep. Growth happens today.</div></section>' : ''}
+    ${!day.slots.length && !day.run ? '<section class="ser"><div class="serlbl">REST DAY</div><div class="muted" style="padding:4px 0 8px">Walk, stretch, eat well and sleep. Growth happens today.</div></section>' : ''}
     ${isThisWeek ? walkHtml(walks, today) : ''}
     <div class="restcpill" id="rest" hidden>Rest <b>0:00</b><button data-a="skip">Skip</button></div>
     ${workout ? `<nav class="wctl"><button data-a="prev" aria-label="Previous exercise">${CTL.prev}</button>
@@ -315,7 +315,7 @@ export async function renderDay(root, { weekStart: ws, dayId }, opts = {}) {
       return rerender();
     }
     if (a === 'finish') {
-      if (!done && !confirm('No sets logged yet. End this workout anyway?')) return;
+      if (total && !done && !confirm('No sets logged yet. End this workout anyway?')) return;
       if (done && done < total && !confirm(`End workout with ${done} of ${total} sets logged?`)) return;
       const before = xpOf();
       const fin = { ...workout, completedAt: Date.now(), pausedAt: null, pausedMs: (workout.pausedMs || 0) + (workout.pausedAt ? Date.now() - workout.pausedAt : 0) };

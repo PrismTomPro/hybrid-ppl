@@ -141,8 +141,8 @@ ol.tips li { margin-bottom: 6px; }
 .weeknav { display: flex; justify-content: space-between; align-items: center; text-align: center; margin: 18px 0 8px; }
 .weeknav b { font-size: 19px; }
 .weeknav button { color: var(--text); padding: 6px; }
-.strip { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 14px; }
-.dstrip { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 15px; letter-spacing: .5px; padding: 4px 0; }
+.strip { display: grid; grid-template-columns: repeat(8, 1fr); margin-bottom: 14px; }
+.dstrip { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 13px; letter-spacing: .3px; padding: 4px 0; }
 .dstrip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text); margin-bottom: 6px; }
 .dstrip .dot.off { background: transparent; }
 .dstrip .n { font-size: 17px; height: 26px; line-height: 26px; }

@@ -1,7 +1,7 @@
 // Home: week header, DAY 1-7 strip, a big photo card for the selected day, progress cards, tab bar.
 import { DAYS } from '../program.js';
 import { all, getMeta, setMeta } from '../db.js';
-import { addDays, blockWeek, dayStatuses, isDeload, runTarget, todayIso, weekStart, daysBetween } from '../week.js';
+import { addDays, blockCycle, cycleStart, CYCLE_LEN, dayStatuses, isDeload, runTarget, todayIso, daysBetween } from '../week.js';
 import { computeXp, levelInfo, streak, setsXp, XP } from '../xp.js';
 import { e1rm } from '../progression.js';
 import { bgFor, bgHtml } from '../media.js';
@@ -42,13 +42,13 @@ let selected = null; // { ws, dayId }
 
 export async function renderHome(root, wsParam) {
   const today = todayIso();
-  const ws = wsParam || weekStart(today);
   let meta = await getMeta();
-  if (!meta.blockStart) meta = await setMeta({ blockStart: weekStart(today) });
+  if (!meta.blockStart) meta = await setMeta({ blockStart: today });
+  const ws = wsParam || cycleStart(meta.blockStart, today);
   const [entries, workouts, runs, walks] = await Promise.all([all('sets'), all('workouts'), all('runs'), all('walks')]);
-  const xp = computeXp({ entries, workouts, runs, walks }), lv = levelInfo(xp), st = streak(workouts, today);
-  const bw = blockWeek(meta.blockStart, ws), status = dayStatuses(ws, workouts, today);
-  const weekEnd = addDays(ws, 6), inWeek = d => d >= ws && d <= weekEnd;
+  const xp = computeXp({ entries, workouts, runs, walks }), lv = levelInfo(xp), st = streak(workouts, today, meta.blockStart);
+  const bw = blockCycle(meta.blockStart, ws), status = dayStatuses(ws, workouts, today);
+  const weekEnd = addDays(ws, CYCLE_LEN - 1), inWeek = d => d >= ws && d <= weekEnd;
   const weekW = workouts.filter(w => w.weekStart === ws);
   const weekSets = entries.filter(e => weekW.some(w => w.id === e.workoutId));
   const prs = weekSets.filter(e => {
@@ -60,7 +60,7 @@ export async function renderHome(root, wsParam) {
   const todayIdx = daysBetween(ws, today);
 
   if (!selected || selected.ws !== ws) {
-    const pick = DAYS.find(d => status[d.id] === 'next') || DAYS[Math.min(6, Math.max(0, todayIdx))];
+    const pick = DAYS.find(d => status[d.id] === 'next') || DAYS[Math.min(CYCLE_LEN - 1, Math.max(0, todayIdx))];
     selected = { ws, dayId: pick.id };
   }
   const day = DAYS.find(d => d.id === selected.dayId), s = status[day.id], w = weekW.find(x => x.dayId === day.id);
@@ -69,7 +69,7 @@ export async function renderHome(root, wsParam) {
   const sets = mine.length || planned;
   const mins = mine.length > 1 ? Math.max(5, Math.round((Math.max(...mine.map(e => e.ts)) - Math.min(...mine.map(e => e.ts))) / 60000 / 5) * 5)
     : Math.round((planned * 2.6) / 5) * 5;
-  const badge = { done: ['Completed', 'done'], next: ['Up next', 'next'], missed: ['Missed', 'missed'], upcoming: ['Upcoming', 'up'], rest: ['Rest day', 'up'] }[s];
+  const badge = { done: [day.slots.length ? 'Completed' : 'Done', 'done'], next: ['Up next', 'next'], missed: ['Missed', 'missed'], upcoming: ['Upcoming', 'up'], rest: [day.run ? 'Rest + run day' : 'Rest day', 'up'] }[s];
   const strip = DAYS.map((d, i) => {
     const mark = status[d.id] === 'done' ? `<span class="mk ok">${ICON.check}</span>` : status[d.id] === 'rest' ? `<span class="mk">${ICON.moon}</span>` : `<span class="n">${i + 1}</span>`;
     return `<button class="dstrip ${d.id === day.id ? 'sel' : ''} ${status[d.id]}" data-pick="${d.id}">${i === todayIdx ? '<i class="dot"></i>' : '<i class="dot off"></i>'}<span>DAY</span>${mark}</button>`;
@@ -81,13 +81,13 @@ export async function renderHome(root, wsParam) {
 
   root.innerHTML = `<div class="home">
     <header class="apphead"><img src="img/icon.svg" alt="" width="34" height="34"><b>Hybrid PPL</b><a href="#/settings" class="iconbtn plain" aria-label="Settings">${ICON.menu}</a></header>
-    <div class="weeknav"><button data-w="-7" aria-label="Previous week">${ICON.left}</button>
-      <div><b>Week ${bw}</b>${isDeload(bw) ? ' <span class="chip">Deload</span>' : ''}<div class="muted">${shortDate(ws)} – ${shortDate(weekEnd)}</div></div>
-      <button data-w="7" aria-label="Next week">${ICON.right}</button></div>
+    <div class="weeknav"><button data-w="-${CYCLE_LEN}" aria-label="Previous cycle">${ICON.left}</button>
+      <div><b>Cycle ${bw} of 6</b>${isDeload(bw) ? ' <span class="chip">Deload</span>' : ''}<div class="muted">${shortDate(ws)} – ${shortDate(weekEnd)}</div></div>
+      <button data-w="${CYCLE_LEN}" aria-label="Next cycle">${ICON.right}</button></div>
     <div class="strip">${strip}</div>
-    <button class="daycard" data-open="${day.id}">${bgHtml(await bgFor(day.id))}
+    <button class="daycard" data-open="${day.id}">${bgHtml(await bgFor(day.bg || day.id))}
       <div class="dc-body"><span class="pill ${badge[1]}">${s === 'done' ? ICON.check : ''}${badge[0]}</span>
-        <div class="dc-title"><h2>${day.name}</h2><span class="dc-link">${day.slots.length ? (s === 'done' ? 'View log' : w && mine.length ? 'Continue' : 'Start') : 'Open'} ${ICON.right}</span></div>
+        <div class="dc-title"><h2>${day.name}</h2><span class="dc-link">${day.slots.length ? (s === 'done' ? 'View log' : w && mine.length ? 'Continue' : 'Start') : day.run ? (s === 'done' ? 'View run' : 'Log run') : 'Open'} ${ICON.right}</span></div>
         <div class="muted dc-sub">${day.tag}${day.run ? ` · run ${runTarget(bw).distanceMi} mi ${runTarget(bw).type}` : ''}${s === 'done' && w ? ` · +${workoutXp(w, entries)} XP` : ''}</div>
         ${day.slots.length ? `<div class="dc-stats"><div><b>${day.slots.length}</b><span>Exercises</span></div><div><b>${sets}</b><span>Sets</span></div><div><b>${mins}</b><span>Minutes</span></div></div>` : ''}
       </div></button>
@@ -113,6 +113,6 @@ export async function renderHome(root, wsParam) {
   };
   let x0 = null;
   root.ontouchstart = e => { x0 = e.touches[0].clientX; };
-  root.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) go(dx < 0 ? 7 : -7); };
+  root.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70) go(dx < 0 ? CYCLE_LEN : -CYCLE_LEN); };
   root.oninput = root.onfocusin = root.onchange = null;
 }

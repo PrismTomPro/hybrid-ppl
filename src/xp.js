@@ -1,6 +1,7 @@
 // Game layer: XP is always recomputed from the log, so it can never drift.
 import { setBadge } from './progression.js';
-import { addDays, weekStart } from './week.js';
+import { addDays, cycleStart, CYCLE_LEN } from './week.js';
+import { DAYS } from './program.js';
 
 export const XP = { set: 10, beat: 25, workout: 50, run: 25, walk: 10, perLevel: 500 };
 
@@ -29,10 +30,12 @@ export function computeXp({ entries, workouts, runs = [], walks = [] }) {
 
 export const levelInfo = xp => ({ level: Math.floor(xp / XP.perLevel) + 1, into: xp % XP.perLevel, next: XP.perLevel });
 
-export function streak(workouts, today) {
-  const count = ws => workouts.filter(w => w.weekStart === ws && w.completedAt && w.dayId !== 'rest').length;
-  let ws = weekStart(today), n = 0;
-  if (count(ws) >= 5) n++;
-  for (ws = addDays(ws, -7); count(ws) >= 5; ws = addDays(ws, -7)) n++;
+/** Consecutive cycles (counting back from the current one) with at least 5 training days completed. */
+export function streak(workouts, today, blockStart) {
+  const training = new Set(DAYS.filter(d => d.slots.length).map(d => d.id));
+  const count = cs => workouts.filter(w => w.weekStart === cs && w.completedAt && training.has(w.dayId)).length;
+  let cs = cycleStart(blockStart, today), n = 0;
+  if (count(cs) >= 5) n++;
+  for (cs = addDays(cs, -CYCLE_LEN); count(cs) >= 5; cs = addDays(cs, -CYCLE_LEN)) n++;
   return n;
 }

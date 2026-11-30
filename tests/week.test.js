@@ -1,21 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { weekStart, addDays, blockWeek, isDeload, runTarget, dayStatuses } from '../src/week.js';
+import { addDays, cycleStart, blockCycle, isDeload, runTarget, dayStatuses } from '../src/week.js';
 import { computeXp, levelInfo, streak } from '../src/xp.js';
 
-test('weekStart maps any day to its Monday', () => {
-  assert.equal(weekStart('2026-12-03'), '2026-11-30');
-  assert.equal(weekStart('2026-12-06'), '2026-11-30');
-  assert.equal(weekStart('2026-11-30'), '2026-11-30');
+const B = '2026-11-30';
+
+test('cycleStart snaps any date to the start of its 8-day cycle', () => {
+  assert.equal(cycleStart(B, B), B);
+  assert.equal(cycleStart(B, addDays(B, 7)), B);
+  assert.equal(cycleStart(B, addDays(B, 8)), addDays(B, 8));
+  assert.equal(cycleStart(B, addDays(B, 19)), addDays(B, 16));
   assert.equal(addDays('2026-11-30', 7), '2026-12-07');
 });
 
-test('blockWeek cycles 1..6', () => {
-  const s = '2026-11-30';
-  assert.equal(blockWeek(s, s), 1);
-  assert.equal(blockWeek(s, addDays(s, 7)), 2);
-  assert.equal(blockWeek(s, addDays(s, 41)), 6);
-  assert.equal(blockWeek(s, addDays(s, 42)), 1);
+test('blockCycle cycles 1..6 every 8 days', () => {
+  assert.equal(blockCycle(B, B), 1);
+  assert.equal(blockCycle(B, addDays(B, 8)), 2);
+  assert.equal(blockCycle(B, addDays(B, 40)), 6);
+  assert.equal(blockCycle(B, addDays(B, 48)), 1);
   assert.equal(isDeload(6), true);
   assert.equal(isDeload(5), false);
 });
@@ -27,16 +29,16 @@ test('runTarget table', () => {
   ]);
 });
 
-test('dayStatuses: first unfinished day is next, earlier unfinished days are missed', () => {
-  const ws = '2026-11-30';
-  const w = [{ id: 'a', weekStart: ws, dayId: 'legs', completedAt: 1 }];
-  const st = dayStatuses(ws, w, '2026-12-02');
-  assert.deepEqual(st, { legs: 'done', push: 'next', kbA: 'upcoming', pull: 'upcoming', arms: 'upcoming', kbB: 'upcoming', rest: 'rest' });
-  const st2 = dayStatuses(ws, [...w, { id: 'b', weekStart: ws, dayId: 'kbA', completedAt: 2 }], '2026-12-04');
-  assert.equal(st2.push, 'next');
-  assert.equal(st2.pull, 'missed');
-  assert.equal(st2.arms, 'upcoming');
-  assert.equal(dayStatuses('2026-11-23', [], '2026-12-02').push, 'missed');
+test('dayStatuses: first unfinished training day is next, earlier unfinished days are missed', () => {
+  const w = [{ id: 'a', weekStart: B, dayId: 'legs', completedAt: 1 }];
+  assert.deepEqual(dayStatuses(B, w, addDays(B, 2)),
+    { legs: 'done', push: 'next', kbA: 'upcoming', restRun: 'rest', pull: 'upcoming', arms: 'upcoming', kbB: 'upcoming', rest: 'rest' });
+  const st = dayStatuses(B, [...w, { id: 'b', weekStart: B, dayId: 'kbA', completedAt: 2 }, { id: 'c', weekStart: B, dayId: 'restRun', completedAt: 3 }], addDays(B, 5));
+  assert.equal(st.push, 'next');
+  assert.equal(st.restRun, 'done');
+  assert.equal(st.pull, 'missed');
+  assert.equal(st.arms, 'upcoming');
+  assert.equal(dayStatuses(addDays(B, -8), [], addDays(B, 2)).push, 'missed');
 });
 
 test('computeXp', () => {
@@ -51,9 +53,10 @@ test('levelInfo', () => {
   assert.deepEqual(levelInfo(0), { level: 1, into: 0, next: 500 });
 });
 
-test('streak counts consecutive weeks with at least 5 completed training days', () => {
-  const wk = (ws, n) => Array.from({ length: n }, (_, i) => ({ id: ws + i, weekStart: ws, dayId: ['legs', 'push', 'kbA', 'pull', 'arms', 'kbB'][i], completedAt: 1 }));
-  const past = [...wk('2026-11-09', 4), ...wk('2026-11-16', 5), ...wk('2026-11-23', 6)];
-  assert.equal(streak(past, '2026-12-02'), 2);
-  assert.equal(streak([...past, ...wk('2026-11-30', 5)], '2026-12-04'), 3);
+test('streak counts consecutive cycles with at least 5 of the 6 training days done', () => {
+  const cyc = (cs, n) => ['legs', 'push', 'kbA', 'pull', 'arms', 'kbB'].slice(0, n).map((d, i) => ({ id: cs + i, weekStart: cs, dayId: d, completedAt: 1 }));
+  const c1 = B, c2 = addDays(B, 8), c3 = addDays(B, 16), c4 = addDays(B, 24);
+  const past = [...cyc(c1, 4), ...cyc(c2, 5), ...cyc(c3, 6), { id: 'x', weekStart: c1, dayId: 'restRun', completedAt: 1 }];
+  assert.equal(streak(past, addDays(c4, 2), B), 2);
+  assert.equal(streak([...past, ...cyc(c4, 5)], addDays(c4, 6), B), 3);
 });

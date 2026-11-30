@@ -1,7 +1,7 @@
 // Settings: backup, block start, bodyweight, backgrounds.
 import { all, put, getMeta, setMeta, snapshot, importAll, uid } from '../db.js';
 import { buildBackup, parseBackup } from '../backup.js';
-import { todayIso, weekStart } from '../week.js';
+import { todayIso } from '../week.js';
 import { bgFor, setCustom, clearCustom } from '../media.js';
 import { toast, shortDate } from './shared.js';
 import { tabBar } from './home.js';
@@ -23,7 +23,7 @@ export async function renderSettings(root) {
     <div class="card"><h3>Backup</h3><div class="muted">Your log lives on this phone. Export a copy now and then.</div>
       <div class="field"><span>Last export: ${meta.lastExportAt ? shortDate(meta.lastExportAt) : 'never'}</span><button class="btn" data-a="export">Export</button></div>
       <div class="field"><span>Restore from a backup file</span><label class="btn ghost" style="cursor:pointer">Import<input type="file" accept="application/json,.json" data-a="import" hidden></label></div></div>
-    <div class="card"><h3>Training block</h3><div class="field"><span>Block started (week 1)</span><input type="date" value="${meta.blockStart || ''}" data-a="block"></div></div>
+    <div class="card"><h3>Training block</h3><div class="field"><span>Cycle 1 started</span><input type="date" value="${meta.blockStart || ''}" data-a="block"></div></div>
     <div class="card"><h3>Bodyweight</h3><div class="field"><input class="num" name="bw" inputmode="decimal" placeholder="lb" aria-label="Bodyweight"><button class="btn" data-a="bw">Save</button></div>
       ${bws.slice(0, 5).map(b => `<div class="field"><span class="muted">${shortDate(b.date)}</span><b>${b.lb} lb</b></div>`).join('')}</div>
     <div class="card"><h3>Backgrounds</h3><div class="muted">Use your own photo or a short video (muted, looping) for any day.</div>${thumbs.join('')}
@@ -52,7 +52,7 @@ export async function renderSettings(root) {
   };
   root.onchange = async e => {
     const t = e.target;
-    if (t.dataset.a === 'block' && t.value) { await setMeta({ blockStart: weekStart(t.value) }); toast('Block start updated'); return rerender(); }
+    if (t.dataset.a === 'block' && t.value) { await setMeta({ blockStart: t.value }); toast('Cycle start updated'); return rerender(); }
     if (t.dataset.a === 'import' && t.files[0]) {
       const r = parseBackup(await t.files[0].text());
       if (!r.ok) { toast(r.error); t.value = ''; return; }

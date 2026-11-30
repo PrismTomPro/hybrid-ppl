@@ -4,10 +4,11 @@ import { EXERCISES, DAYS, BANNED, dayById, slotById, resolveExercise } from '../
 
 const allSlots = () => DAYS.flatMap(d => d.slots.map(s => ({ day: d, slot: s })));
 
-test('every day has a unique id and DAYS has 7 entries with weekdays 0..6', () => {
-  assert.equal(DAYS.length, 7);
-  assert.equal(new Set(DAYS.map(d => d.id)).size, 7);
-  assert.deepEqual(DAYS.map(d => d.weekday), [0, 1, 2, 3, 4, 5, 6]);
+test('the cycle is Legs, Push, KB A, Rest+Run, Pull, Shoulders & Arms, KB B, Rest', () => {
+  assert.deepEqual(DAYS.map(d => d.id), ['legs', 'push', 'kbA', 'restRun', 'pull', 'arms', 'kbB', 'rest']);
+  assert.deepEqual(DAYS.map(d => d.pos), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(dayById('restRun').slots.length, 0);
+  assert.equal(dayById('rest').slots.length, 0);
 });
 
 test('every slot has 3 or 4 options (main + 2-3 subs) and every option exists in EXERCISES', () => {
@@ -37,8 +38,8 @@ test('main slots and increments', () => {
   assert.equal(EXERCISES['conventional-deadlift'].increment, 10);
 });
 
-test('only kbA has run: true', () => {
-  assert.deepEqual(DAYS.filter(d => d.run).map(d => d.id), ['kbA']);
+test('only the first rest day has the run', () => {
+  assert.deepEqual(DAYS.filter(d => d.run).map(d => d.id), ['restRun']);
 });
 
 test('resolveExercise takes the first candidate that belongs to the slot and still exists', () => {
