@@ -7,7 +7,7 @@ import { sheet } from './shared.js';
 const src = (id, f) => `img/ex/${PHOTOS[id]}-${f}.jpg`;
 
 export function photoHtml(id, size = '') {
-  if (!PHOTOS[id]) return `<span class="exph ${size} none"></span>`;
+  if (!PHOTOS[id]) return `<span class="exph ${size} none" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8" stroke="#555" stroke-width="2" stroke-linecap="round"/></svg></span>`;
   return `<button class="exph ${size}" data-a="photo" data-ex="${id}" aria-label="Show how to do ${EXERCISES[id]?.name || 'this exercise'}">
     <img src="${src(id, 0)}" loading="lazy" alt=""></button>`;
 }

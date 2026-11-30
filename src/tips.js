@@ -190,12 +190,6 @@ export const TIPS = {
   "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.",
   "Now, exhale and push the dumbbells upward until they touch at the top."
  ],
- "Dumbbell_Side_Bend": [
-  "Stand up straight while holding a dumbbell on the left hand (palms facing the torso) as you have the right hand holding your waist. Your feet should be placed at shoulder width. This will be your starting position.",
-  "While keeping your back straight and your head up, bend only at the waist to the right as far as possible. Breathe in as you bend to the side. Then hold for a second and come back up to the starting position as you exhale. Tip: Keep the res",
-  "Now repeat the movement but bending to the left instead. Hold for a second and come back to the starting position.",
-  "Repeat for the recommended amount of repetitions and then change hands."
- ],
  "EZ-Bar_Curl": [
   "Stand up straight while holding an EZ curl bar at the wide outer handle. The palms of your hands should be facing forward and slightly tilted inward due to the shape of the bar. Keep your elbows close to your torso. This will be your starti",
   "Now, while keeping your upper arms stationary, exhale and curl the weights forward while contracting the biceps. Focus on only moving your forearms.",
@@ -270,11 +264,6 @@ export const TIPS = {
  "Kettlebell_Sumo_High_Pull": [
   "Place a kettlebell on the ground between your feet. Position your feet in a wide stance, and grasp the kettlebell with two hands. Set your hips back as far as possible, with your knees bent. Keep your chest and head up. This will be your st",
   "Begin by extending the hips and knees, simultaneously pulling the kettlebell to your shoulders, raising your elbows as you do so. Reverse the motion to return to the starting position."
- ],
- "Kettlebell_Turkish_Get-Up_Lunge_style": [
-  "Lie on your back on the floor and press a kettlebell to the top position by extending the elbow. Bend the knee on the same side as the kettlebell.",
-  "Keeping the kettlebell locked out at all times, pivot to the opposite side and use your non- working arm to assist you in driving forward to the lunge position. Using your free hand, push yourself to a seated position, then progressing to o",
-  "While looking up at the kettlebell, slowly stand up. Reverse the motion back to the starting position and repeat."
  ],
  "Kettlebell_Turkish_Get-Up_Squat_style": [
   "Lie on your back on the floor and press a kettlebell to the top position by extending the elbow. Bend the knee on the same side as the kettlebell.",
@@ -386,12 +375,6 @@ export const TIPS = {
   "Use the left hand to pick up the dumbbell on the floor and hold the weight while keeping your lower back straight. The palm of the hand should be facing your torso. This will be your starting position.",
   "Pull the resistance straight up to the side of your chest, keeping your upper arm close to your side and keeping the torso stationary. Breathe out as you perform this step. Tip: Concentrate on squeezing the back muscles once you reach the f"
  ],
- "One-Arm_High-Pulley_Cable_Side_Bends": [
-  "Connect a standard handle to a tower. Move cable to highest pulley position.",
-  "Stand with side to cable. With one hand, reach up and grab handle with underhand grip.",
-  "Pull down cable until elbow touches your side and the handle is by your shoulder.",
-  "Position feet hip-width apart. Place free hand on hip to help gauge pivot point."
- ],
  "One-Arm_Kettlebell_Clean": [
   "Place a kettlebell between your feet. As you bend down to grab the kettlebell, push your butt back and keep your eyes looking forward.",
   "Clean the kettlebell to your shoulders by extending through the legs and hips as you raise the kettlebell towards your shoulder. The wrist should rotate as you do so.",
@@ -435,10 +418,6 @@ export const TIPS = {
   "With your feet positioned hip-width apart and knees slightly bent, hold the cable to the middle of your chest. This will be your starting position.",
   "Press the cable away from your chest, fully extending both arms. You core should be tight and engaged."
  ],
- "Plank": [
-  "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
-  "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
- ],
  "Preacher_Curl": [
   "To perform this movement you will need a preacher bench and an E-Z bar. Grab the E-Z curl bar at the close inner handle (either have someone hand you the bar which is preferable or grab the bar from the front bar rest provided by most preac",
   "With the upper arms positioned against the preacher bench pad and the chest against it, hold the E-Z Curl Bar at shoulder length. This will be your starting position.",
@@ -448,12 +427,6 @@ export const TIPS = {
  "Pull_Through": [
   "Begin standing a few feet in front of a low pulley with a rope or handle attached. Face away from the machine, straddling the cable, with your feet set wide apart.",
   "Begin the movement by reaching through your legs as far as possible, bending at the hips. Keep your knees slightly bent. Keeping your arms straight, extend through the hip to stand straight up. Avoid pulling upward through the shoulders; al"
- ],
- "Push_Up_to_Side_Plank": [
-  "Get into pushup position on the toes with your hands just outside of shoulder width.",
-  "Perform a pushup by allowing the elbows to flex. As you descend, keep your body straight.",
-  "Do one pushup and as you come up, shift your weight on the left side of the body, twist to the side while bringing the right arm up towards the ceiling in a side plank.",
-  "Lower the arm back to the floor for another pushup and then twist to the other side."
  ],
  "Rack_Pulls": [
   "Set up in a power rack with the bar on the pins. The pins should be set to the desired point; just below the knees, just above, or in the mid thigh position. Position yourself against the bar in proper deadlifting position. Your feet should",
@@ -556,10 +529,6 @@ export const TIPS = {
   "Make sure that your feet (especially the toes) are well positioned on the floor and place your upper arms on top of the pad located on the inside part of the preacher bench.",
   "Use your arms to grab the barbell with a supinated grip (palms facing up) at about shoulder width apart or slightly closer from each other."
  ],
- "Split_Squats": [
-  "Being in a standing position. Jump into a split leg position, with one leg forward and one leg back, flexing the knees and lowering your hips slightly as you do so.",
-  "As you descend, immediately reverse direction, standing back up and jumping, reversing the position of your legs. Repeat 5-10 times on each leg."
- ],
  "Standing_Biceps_Cable_Curl": [
   "Stand up with your torso upright while holding a cable curl bar that is attached to a low pulley. Grab the cable bar at shoulder width and keep the elbows close to the torso. The palm of your hands should be facing up (supinated grip). This",
   "While holding the upper arms stationary, curl the weights while contracting the biceps as you breathe out. Only the forearms should move. Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold th",
@@ -589,12 +558,6 @@ export const TIPS = {
   "Slightly bend the knees and place the barbell on your collar bone. Lift the barbell up keeping it lying on your chest. Take a step back and position your feet shoulder width apart from each other.",
   "Once you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
   "Lower the bar down to the collarbone slowly as you inhale."
- ],
- "Standing_One-Arm_Cable_Curl": [
-  "Start out by grabbing single handle next to the low pulley machine. Make sure you are far enough from the machine so that your arm is supporting the weight.",
-  "Make sure that your upper arm is stationary, perpendicular to the floor with elbows in and palms facing forward. Your non lifting arm should be grabbing your waist. This will allow you to keep your balance.",
-  "Slowly begin to curl the single handle upwards while keeping the upper arm stationary until your forearm touches your bicep while exhaling. Tip: Only the forearm should move.",
-  "Hold the contraction position as you squeeze the bicep and then lower the single handle back down to the starting position as you inhale."
  ],
  "Standing_Overhead_Barbell_Triceps_Extension": [
   "To begin, stand up holding a barbell or e-z bar using a pronated grip (palms facing forward) with your hands closer than shoulder width apart from each other. Your feet should be about shoulder width apart.",
@@ -643,12 +606,6 @@ export const TIPS = {
   "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the rope with the palm",
   "Using the triceps, bring the rope down as you bring each side of the rope to the side of your thighs. At the end of the movement the arms are fully extended and perpendicular to the floor. The upper arms should always remain stationary next",
   "After holding for a second, at the contracted position, bring the rope slowly up to the starting point. Breathe in as you perform this step."
- ],
- "Triceps_Pushdown_-_V-Bar_Attachment": [
-  "Attach a V-Bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.",
-  "Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. The thumbs sh",
-  "Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move.",
-  "After a second hold at the contracted position, bring the V-Bar slowly up to the starting point. Breathe in as you perform this step."
  ],
  "Two-Arm_Kettlebell_Clean": [
   "Place two kettlebells between your feet. To get in the starting position, push your butt back and look straight ahead.",
