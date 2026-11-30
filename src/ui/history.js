@@ -3,6 +3,7 @@ import { EXERCISES, dayById } from '../program.js';
 import { all } from '../db.js';
 import { e1rm } from '../progression.js';
 import { shortDate } from './shared.js';
+import { tabBar } from './home.js';
 
 function chart(points) {
   if (points.length < 2) return '';
@@ -30,5 +31,6 @@ export async function renderHistory(root, exId) {
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${ex.map(id => `<a class="chip" href="#/history/${id}">${EXERCISES[id]?.name || id}</a>`).join('')}</div></div>`;
     }).join('') || '<div class="muted">Your logged workouts will show up here.</div>'}</div>`;
   }
+  root.insertAdjacentHTML('beforeend', tabBar('history'));
   root.onclick = root.oninput = root.onfocusin = root.ontouchstart = root.ontouchend = root.onchange = null;
 }

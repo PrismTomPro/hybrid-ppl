@@ -1,11 +1,11 @@
 // Offline support. Each deploy bumps CACHE: the browser sees a changed sw.js, the new
 // worker downloads a complete fresh copy of the app, then swaps it in all at once,
 // so old and new files never mix. Until then the app runs entirely from cache.
-const CACHE = 'hppl-v2';
+const CACHE = 'hppl-v3';
 const CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png', 'img/icon-512.png',
   'src/app.js', 'src/program.js', 'src/history.js', 'src/progression.js', 'src/week.js', 'src/xp.js', 'src/backup.js', 'src/db.js', 'src/media.js',
-  'src/ui/shared.js', 'src/ui/swap.js', 'src/ui/day.js', 'src/ui/home.js', 'src/ui/history.js', 'src/ui/settings.js',
+  'src/photos.js', 'src/ui/photo.js', 'src/ui/shared.js', 'src/ui/swap.js', 'src/ui/day.js', 'src/ui/home.js', 'src/ui/history.js', 'src/ui/settings.js',
 ];
 const BGS = ['legs', 'push', 'kbA', 'pull', 'arms', 'kbB', 'run', 'rest'].map(k => `img/bg/${k}.jpg`);
 
@@ -31,7 +31,12 @@ self.addEventListener('fetch', e => {
     const c = await caches.open(CACHE);
     const hit = await c.match(e.request, { ignoreSearch: true });
     if (hit) return hit;
-    try { return await fetch(e.request); }
+    try {
+      const res = await fetch(e.request);
+      // Exercise photos are cached the first time they're shown, so they work offline after that.
+      if (res.ok && new URL(e.request.url).pathname.includes('/img/ex/')) c.put(e.request, res.clone());
+      return res;
+    }
     catch { return (await c.match('index.html')) || Response.error(); }
   })());
 });

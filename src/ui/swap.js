@@ -2,6 +2,7 @@
 import { EXERCISES } from '../program.js';
 import { lastSession } from '../history.js';
 import { shortDate } from './shared.js';
+import { photoThumb } from './photo.js';
 
 export function openSwap({ slot, currentId, entries, excludeWorkoutId, onPick }) {
   const bg = document.createElement('div');
@@ -10,8 +11,8 @@ export function openSwap({ slot, currentId, entries, excludeWorkoutId, onPick })
     const l = lastSession(entries, id, excludeWorkoutId);
     const s = l && (l.sets.find(x => x.setType === 'top') || l.sets[0]);
     const info = s ? `last ${s.weight}×${s.reps} · ${shortDate(l.date)}` : 'new: pick a weight';
-    return `<button class="opt ${id === currentId ? 'on' : ''}" data-id="${id}">
-      <span>${EXERCISES[id].name}${id === slot.options[0] ? ' <span class="muted">main</span>' : ''}</span>
+    return `<button class="opt ${id === currentId ? 'on' : ''}" data-id="${id}" style="align-items:center">
+      ${photoThumb(id)}<span style="flex:1">${EXERCISES[id].name}${id === slot.options[0] ? ' <span class="muted">main</span>' : ''}</span>
       <span class="muted">${info}</span></button>`;
   }).join('');
   bg.innerHTML = `<div class="sheet" role="dialog" aria-label="Swap exercise">

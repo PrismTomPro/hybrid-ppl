@@ -8,6 +8,7 @@ import { computeXp, levelInfo } from '../xp.js';
 import { bgFor, bgHtml } from '../media.js';
 import { toast, burst, buzz, ring, fmtTime, parseTime, dayLabel } from './shared.js';
 import { openSwap } from './swap.js';
+import { photoHtml, openPhoto } from './photo.js';
 
 const rest = { endsAt: 0, timer: null };
 let editing = null;
@@ -89,8 +90,8 @@ function cardHtml(s, deload) {
   const first = s.rows[0];
   const banner = nextTimeBanner(s);
   return `<div class="card ${s.slot.superset ? 'ss' : ''}">
-    <div class="head"><div><h3>${s.slot.superset ? `<span class="chip">${s.slot.superset}</span> ` : ''}${s.ex.name}</h3>
-    <div class="muted">${s.slot.scheme === 'main' ? `Top ${range(first.lo, first.hi)} + ${s.rows.length - 1}× ${range(s.rows[1]?.lo, s.rows[1]?.hi)}` : `${s.rows.length} × ${range(first.lo, first.hi)}`} ${s.slot.unit || 'reps'}${s.slot.perSide ? ' per side' : ''}${deload ? ' · deload' : ''}</div></div>
+    <div class="head"><div style="display:flex;gap:10px;align-items:center">${photoHtml(s.exId)}<div><h3>${s.slot.superset ? `<span class="chip">${s.slot.superset}</span> ` : ''}${s.ex.name}</h3>
+    <div class="muted">${s.slot.scheme === 'main' ? `Top ${range(first.lo, first.hi)} + ${s.rows.length - 1}× ${range(s.rows[1]?.lo, s.rows[1]?.hi)}` : `${s.rows.length} × ${range(first.lo, first.hi)}`} ${s.slot.unit || 'reps'}${s.slot.perSide ? ' per side' : ''}${deload ? ' · deload' : ''}</div></div></div>
     <button class="chip" data-a="swap" data-slot="${s.slot.id}" data-ex="${s.exId}">⇄ Swap</button></div>
     ${!s.last && !s.rows.some(r => r.entry) ? '<div class="muted accent" style="margin-top:6px">First time: pick a starting weight</div>' : ''}
     ${s.target?.moveUp ? '<div class="banner">You owned this bell last time. Move up a size.</div>' : ''}
@@ -186,6 +187,7 @@ export async function renderDay(root, { weekStart: ws, dayId }) {
     const a = b.dataset.a;
     if (a === 'home') { location.hash = `#/${ws}`; return; }
     if (a === 'skip') { rest.endsAt = 0; clearInterval(rest.timer); rest.timer = null; tickRest(); return; }
+    if (a === 'photo') { openPhoto(b.dataset.ex); return; }
     if (a === 'edit') { editing = b.dataset.id; return rerender(); }
     if (a === 'editrun') { editing = 'run'; return rerender(); }
     if (a === 'swap') {

@@ -4,6 +4,7 @@ import { buildBackup, parseBackup } from '../backup.js';
 import { todayIso, weekStart } from '../week.js';
 import { bgFor, setCustom, clearCustom } from '../media.js';
 import { toast, shortDate } from './shared.js';
+import { tabBar } from './home.js';
 
 const BGS = [['legs', 'Legs'], ['push', 'Push'], ['kbA', 'Kettlebell A'], ['pull', 'Pull'], ['arms', 'Shoulders & Arms'], ['kbB', 'Kettlebell B'], ['run', 'Run'], ['rest', 'Rest']];
 
@@ -28,6 +29,7 @@ export async function renderSettings(root) {
     <div class="card"><h3>Backgrounds</h3><div class="muted">Use your own photo or a short video (muted, looping) for any day.</div>${thumbs.join('')}
       <div class="muted" style="margin-top:8px"><a href="img/bg/CREDITS.md">Photo credits</a></div></div></div>`;
 
+  root.insertAdjacentHTML('beforeend', tabBar('settings'));
   const rerender = () => renderSettings(root);
   root.onclick = async e => {
     const a = e.target.closest('[data-a]')?.dataset.a, reset = e.target.closest('[data-reset]')?.dataset.reset;
