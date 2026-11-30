@@ -25,5 +25,5 @@ route();
 requestPersist();
 
 if ('serviceWorker' in navigator && (location.hostname !== 'localhost' || location.search.includes('sw'))) {
-  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
 }

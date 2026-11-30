@@ -1,6 +1,7 @@
-// Offline support: serve from cache instantly, refresh the cache in the background
-// (so a deployed tweak shows up the next time the app is opened).
-const CACHE = 'hppl-v1';
+// Offline support. Each deploy bumps CACHE: the browser sees a changed sw.js, the new
+// worker downloads a complete fresh copy of the app, then swaps it in all at once,
+// so old and new files never mix. Until then the app runs entirely from cache.
+const CACHE = 'hppl-v2';
 const CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png', 'img/icon-512.png',
   'src/app.js', 'src/program.js', 'src/history.js', 'src/progression.js', 'src/week.js', 'src/xp.js', 'src/backup.js', 'src/db.js', 'src/media.js',
@@ -11,8 +12,8 @@ const BGS = ['legs', 'push', 'kbA', 'pull', 'arms', 'kbB', 'run', 'rest'].map(k 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(CORE);
-    await Promise.all(BGS.map(u => c.add(u).catch(() => {})));
+    await c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
+    await Promise.all(BGS.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
     self.skipWaiting();
   })());
 });
@@ -29,8 +30,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     const hit = await c.match(e.request, { ignoreSearch: true });
-    const fresh = fetch(e.request).then(res => { if (res.ok) c.put(e.request, res.clone()); return res; }).catch(() => null);
-    if (hit) { e.waitUntil(fresh); return hit; }
-    return (await fresh) || (await c.match('index.html')) || Response.error();
+    if (hit) return hit;
+    try { return await fetch(e.request); }
+    catch { return (await c.match('index.html')) || Response.error(); }
   })());
 });

@@ -1,5 +1,5 @@
 // Workout screen: log every set, see last time, swap exercises, rest timer, run and walk cards.
-import { EXERCISES, dayById } from '../program.js';
+import { EXERCISES, dayById, resolveExercise } from '../program.js';
 import { all, put, getMeta, setMeta, getOrCreateWorkout, uid } from '../db.js';
 import { lastSession, lastVariant, lastRunAtDistance, upsertEntry } from '../history.js';
 import { mainTarget, doubleTarget, kbTarget, setBadge, rangeNote, e1rm, roundTo } from '../progression.js';
@@ -15,10 +15,12 @@ let editing = null;
 const BADGE = { beat: ['Beat last', 'ok'], matched: ['Matched', 'muted'], below: ['Below last', 'bad'] };
 const range = (lo, hi) => (lo === hi ? `${lo}` : `${lo}–${hi}`);
 
-function buildSlot(slot, entries, cur, workoutId, meta, deload) {
+function buildSlot(slot, entries, cur, workout, meta, deload) {
+  const workoutId = workout?.id;
   const curSlot = cur.filter(e => e.slotId === slot.id);
-  const exId = curSlot[0]?.exerciseId || meta.slotVariants?.[slot.id] || lastVariant(entries, slot.id) || slot.options[0];
+  const exId = resolveExercise(slot, workout?.variants?.[slot.id], curSlot[0]?.exerciseId, meta.slotVariants?.[slot.id], lastVariant(entries, slot.id));
   const ex = EXERCISES[exId];
+  const others = curSlot.filter(e => e.exerciseId !== exId).sort((a, b) => a.setIndex - b.setIndex);
   const last = lastSession(entries, exId, workoutId);
   const half = n => (deload ? Math.ceil(n / 2) : n);
   const rows = [];
@@ -42,7 +44,7 @@ function buildSlot(slot, entries, cur, workoutId, meta, deload) {
     if (r.tw == null && ex.kind === 'bodyweight' && ex.increment === 0) r.tw = 0;
     r.tr = r.last ? (r.tw > r.last.weight ? r.lo : Math.min(r.last.reps + 1, r.hi)) : (r.tw != null ? r.hi : '');
   }
-  return { slot, ex, exId, last, target, rows };
+  return { slot, ex, exId, last, target, rows, others };
 }
 
 function nextTimeBanner(s) {
@@ -92,6 +94,7 @@ function cardHtml(s, deload) {
     <button class="chip" data-a="swap" data-slot="${s.slot.id}" data-ex="${s.exId}">⇄ Swap</button></div>
     ${!s.last && !s.rows.some(r => r.entry) ? '<div class="muted accent" style="margin-top:6px">First time: pick a starting weight</div>' : ''}
     ${s.target?.moveUp ? '<div class="banner">You owned this bell last time. Move up a size.</div>' : ''}
+    ${s.others.length ? `<div class="muted" style="margin-top:6px">Also logged today: ${[...new Set(s.others.map(o => EXERCISES[o.exerciseId]?.name || o.exerciseId))].join(', ')} · ${s.others.map(o => `${o.weight}×${o.reps}`).join(', ')}</div>` : ''}
     ${s.rows.map((r, i) => rowHtml(s, r, i === curIdx)).join('')}
     ${banner ? `<div class="banner pop">${banner}</div>` : ''}</div>`;
 }
@@ -142,7 +145,7 @@ export async function renderDay(root, { weekStart: ws, dayId }) {
   const workout = day.slots.length ? await getOrCreateWorkout(ws, dayId, today, bw) : null;
   const [entries, runs, walks, workouts] = await Promise.all([all('sets'), all('runs'), all('walks'), all('workouts')]);
   const cur = workout ? entries.filter(e => e.workoutId === workout.id) : [];
-  const slots = day.slots.map(sl => buildSlot(sl, entries, cur, workout?.id, meta, deload));
+  const slots = day.slots.map(sl => buildSlot(sl, entries, cur, workout, meta, deload));
   const total = slots.reduce((n, s) => n + s.rows.length, 0), done = slots.reduce((n, s) => n + s.rows.filter(r => r.entry).length, 0);
   const bg = await bgFor(dayId);
   const isThisWeek = ws === weekStart(today);
@@ -188,6 +191,7 @@ export async function renderDay(root, { weekStart: ws, dayId }) {
     if (a === 'swap') {
       const { slot } = slots.find(s => s.slot.id === b.dataset.slot);
       openSwap({ slot, currentId: b.dataset.ex, entries, excludeWorkoutId: workout.id, onPick: async id => {
+        await put('workouts', { ...workout, variants: { ...(workout.variants || {}), [slot.id]: id } });
         await setMeta({ slotVariants: { ...(meta.slotVariants || {}), [slot.id]: id } });
         rerender();
       } });

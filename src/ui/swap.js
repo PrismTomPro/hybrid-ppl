@@ -6,7 +6,7 @@ import { shortDate } from './shared.js';
 export function openSwap({ slot, currentId, entries, excludeWorkoutId, onPick }) {
   const bg = document.createElement('div');
   bg.className = 'sheet-bg';
-  const opts = slot.options.map(id => {
+  const opts = slot.options.filter(id => EXERCISES[id]).map(id => {
     const l = lastSession(entries, id, excludeWorkoutId);
     const s = l && (l.sets.find(x => x.setType === 'top') || l.sets[0]);
     const info = s ? `last ${s.weight}×${s.reps} · ${shortDate(l.date)}` : 'new: pick a weight';

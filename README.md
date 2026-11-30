@@ -15,7 +15,7 @@ Everything you log stays on your phone (nothing is uploaded). Use **Settings →
 
 ## Changing the program
 
-The whole program lives in `src/program.js`: days, exercises, sets, rep ranges and substitutes. Change it, run the tests, commit and push; the phone picks up the new version the next time the app is opened (sometimes it takes two opens).
+The whole program lives in `src/program.js`: days, exercises, sets, rep ranges and substitutes. Change it, run the tests, **bump `CACHE` in `sw.js`** (e.g. `hppl-v2` → `hppl-v3`), commit and push. The phone downloads the new version in the background and uses it the next time the app is opened. Any new file must also be added to `CORE` in `sw.js`.
 
 ```
 npm test

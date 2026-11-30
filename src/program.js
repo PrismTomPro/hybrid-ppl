@@ -242,6 +242,10 @@ export const DAYS = [
 
 export const dayById = id => DAYS.find(d => d.id === id);
 
+/** First candidate id that is one of the slot's options and still exists; else the slot's main exercise. */
+export const resolveExercise = (slot, ...candidates) =>
+  candidates.find(id => id && slot.options.includes(id) && EXERCISES[id]) || slot.options[0];
+
 export function slotById(id) {
   for (const day of DAYS) {
     const slot = day.slots.find(x => x.id === id);

@@ -55,7 +55,7 @@ export async function renderSettings(root) {
       const r = parseBackup(await t.files[0].text());
       if (!r.ok) { toast(r.error); t.value = ''; return; }
       if (!confirm(`Replace everything on this phone with this backup (${r.data.sets.length} sets)? This can't be undone.`)) { t.value = ''; return; }
-      await importAll(r.data);
+      try { await importAll(r.data); } catch { toast("Couldn't restore that file. Nothing was changed."); t.value = ''; return; }
       toast('Backup restored');
       location.hash = '#/';
       return;

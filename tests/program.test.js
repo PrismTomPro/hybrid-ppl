@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EXERCISES, DAYS, BANNED, dayById, slotById } from '../src/program.js';
+import { EXERCISES, DAYS, BANNED, dayById, slotById, resolveExercise } from '../src/program.js';
 
 const allSlots = () => DAYS.flatMap(d => d.slots.map(s => ({ day: d, slot: s })));
 
@@ -39,6 +39,13 @@ test('main slots and increments', () => {
 
 test('only kbA has run: true', () => {
   assert.deepEqual(DAYS.filter(d => d.run).map(d => d.id), ['kbA']);
+});
+
+test('resolveExercise takes the first candidate that belongs to the slot and still exists', () => {
+  const { slot } = slotById('push-db');
+  assert.equal(resolveExercise(slot, undefined, 'machine-chest-press', 'flat-db-press'), 'machine-chest-press');
+  assert.equal(resolveExercise(slot, 'renamed-or-deleted', 'back-squat', null), 'flat-db-press');
+  assert.equal(resolveExercise(slot), 'flat-db-press');
 });
 
 test('slotById finds a slot and its day', () => {

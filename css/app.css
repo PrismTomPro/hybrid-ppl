@@ -39,7 +39,7 @@ a { color: var(--accent); }
 .row.future { opacity: .65; }
 .row .grow { flex: 1; }
 .inputs { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-.num { width: 76px; font: 600 22px/1 inherit; text-align: center; color: var(--text); background: #151515; border: 1px solid var(--line); border-radius: 10px; padding: 10px 4px; }
+.num { width: 76px; font-family: inherit; font-size: 22px; font-weight: 600; line-height: 1; text-align: center; color: var(--text); background: #151515; border: 1px solid var(--line); border-radius: 10px; padding: 10px 4px; }
 .num.small { width: 52px; font-size: 18px; }
 .num:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .unit { color: var(--muted); font-size: 12px; }
@@ -83,5 +83,5 @@ a { color: var(--accent); }
 .nav { display: flex; justify-content: space-around; margin-top: 14px; }
 .field { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .field:last-child { border-bottom: 0; }
-input[type=date], input[type=text].plain { background: #151515; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
+input[type=date], input[type=text].plain { background: #151515; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; font-size: 16px; }
 svg.chart polyline { fill: none; stroke: var(--accent); stroke-width: 2; }

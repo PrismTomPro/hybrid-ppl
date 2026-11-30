@@ -24,6 +24,12 @@ test('another app\'s file is rejected', () => {
   assert.equal(parseBackup(JSON.stringify({ app: 'other', version: 1, data: snapshot })).ok, false);
 });
 
+test('a backup with a null row or a row without an id is rejected', () => {
+  const wrap = data => JSON.stringify({ app: 'hybrid-ppl', version: 1, data });
+  assert.equal(parseBackup(wrap({ ...snapshot, sets: [null] })).ok, false);
+  assert.equal(parseBackup(wrap({ ...snapshot, runs: [{ distanceMi: 3 }] })).ok, false);
+});
+
 test('a backup missing the sets array is rejected', () => {
   const { sets, ...rest } = snapshot;
   assert.equal(parseBackup(JSON.stringify({ app: 'hybrid-ppl', version: 1, data: rest })).ok, false);

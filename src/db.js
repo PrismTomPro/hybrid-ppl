@@ -62,11 +62,17 @@ export async function snapshot() {
 export async function importAll(data) {
   const db = await openDb();
   const tx = db.transaction([...STORES, 'meta'], 'readwrite');
-  for (const s of STORES) {
-    const os = tx.objectStore(s);
-    os.clear();
-    for (const row of data[s]) os.put(row);
+  const result = new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = tx.onabort = () => rej(tx.error || new Error('Import cancelled')); });
+  try {
+    for (const s of STORES) {
+      const os = tx.objectStore(s);
+      os.clear();
+      for (const row of data[s]) os.put(row);
+    }
+    tx.objectStore('meta').put({ ...data.meta, id: 'meta' });
+  } catch (err) {
+    tx.abort(); // nothing is cleared unless every row went in
+    throw err;
   }
-  tx.objectStore('meta').put({ ...data.meta, id: 'meta' });
-  return new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+  return result;
 }
