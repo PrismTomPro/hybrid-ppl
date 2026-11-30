@@ -1,16 +1,16 @@
 # Photo credits
 
-**Day backgrounds** (`img/bg/`) are from Unsplash under the Unsplash License (free to use, no attribution required; credited here anyway):
+**Day backgrounds** (`img/bg/`) are from Unsplash under the Unsplash License (free to use; credited here anyway):
 
 | Day | Photo |
 |---|---|
-| Legs | https://images.unsplash.com/photo-1517836357463-d25dfeac3438 |
-| Push | https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5 |
-| Kettlebell A | https://images.unsplash.com/photo-1599058917212-d750089bc07e |
-| Pull | https://images.unsplash.com/photo-1517963879433-6ad2b056d712 |
-| Shoulders & Arms | https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e |
-| Kettlebell B | https://images.unsplash.com/photo-1605296867724-fa87a8ef53fd |
-| Run | https://images.unsplash.com/photo-1476480862126-209bfaa8edc8 |
-| Rest | https://images.unsplash.com/photo-1506126613408-eca07ce68773 |
+| legs | https://unsplash.com/photos/1605296867304-46d5465a13f1 (image: https://images.unsplash.com/photo-1605296867304-46d5465a13f1) |
+| push | https://unsplash.com/photos/1690731033723-ad718c6e585a (image: https://images.unsplash.com/photo-1690731033723-ad718c6e585a) |
+| kbA | https://unsplash.com/photos/1601422407692-ec4eeec1d9b3 (image: https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3) |
+| pull | https://unsplash.com/photos/1521804906057-1df8fdb718b7 (image: https://images.unsplash.com/photo-1521804906057-1df8fdb718b7) |
+| arms | https://unsplash.com/photos/1585820114364-e6d77b1a3ca4 (image: https://images.unsplash.com/photo-1585820114364-e6d77b1a3ca4) |
+| kbB | https://unsplash.com/photos/1644085159448-1659fd88a217 (image: https://images.unsplash.com/photo-1644085159448-1659fd88a217) |
+| run | https://unsplash.com/photos/1679769177248-727f4d1047a5 (image: https://images.unsplash.com/photo-1679769177248-727f4d1047a5) |
+| rest | https://unsplash.com/photos/1576913105965-1d0b6a19a482 (image: https://images.unsplash.com/photo-1576913105965-1d0b6a19a482) |
 
-**Exercise photos** (`img/ex/`) are from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas, released into the public domain (Unlicense). The exercise-to-photo mapping is in `scripts/exercise-photos.json`; some substitutes share the closest available photo.
+**Exercise photos** (`img/ex/`) are from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas, released into the public domain (Unlicense). The mapping is in `scripts/exercise-photos.json`; some substitutes share the closest available photo.
