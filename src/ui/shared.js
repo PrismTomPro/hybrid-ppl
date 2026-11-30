@@ -18,6 +18,16 @@ export function burst(big, small) {
   setTimeout(() => b.remove(), 2300);
 }
 
+/** Bottom sheet with a title and HTML body; closes on tap outside or ×. */
+export function sheet(title, body) {
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-label="${title}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <b style="font-size:17px">${title}</b><button class="iconbtn" data-x aria-label="Close">×</button></div>${body}</div>`;
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-x]')) bg.remove(); });
+  document.body.appendChild(bg);
+}
+
 export const buzz = p => { try { navigator.vibrate?.(p); } catch {} };
 
 export function ring(done, total, size = 52) {

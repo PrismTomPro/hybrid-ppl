@@ -1,11 +1,11 @@
 // Offline support. Each deploy bumps CACHE: the browser sees a changed sw.js, the new
 // worker downloads a complete fresh copy of the app, then swaps it in all at once,
 // so old and new files never mix. Until then the app runs entirely from cache.
-const CACHE = 'hppl-v3';
+const CACHE = 'hppl-v4';
 const CORE = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png', 'img/icon-512.png',
   'src/app.js', 'src/program.js', 'src/history.js', 'src/progression.js', 'src/week.js', 'src/xp.js', 'src/backup.js', 'src/db.js', 'src/media.js',
-  'src/photos.js', 'src/ui/photo.js', 'src/ui/shared.js', 'src/ui/swap.js', 'src/ui/day.js', 'src/ui/home.js', 'src/ui/history.js', 'src/ui/settings.js',
+  'src/photos.js', 'src/tips.js', 'src/ui/photo.js', 'src/ui/shared.js', 'src/ui/swap.js', 'src/ui/day.js', 'src/ui/home.js', 'src/ui/history.js', 'src/ui/settings.js',
 ];
 const BGS = ['legs', 'push', 'kbA', 'pull', 'arms', 'kbB', 'run', 'rest'].map(k => `img/bg/${k}.jpg`);
 
