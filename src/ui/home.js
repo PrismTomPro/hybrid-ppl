@@ -47,7 +47,8 @@ export async function renderHome(root, wsParam) {
       <span style="flex:1"><b>${d.name}</b><br><span class="muted">${sub}</span></span>${right}</button>`;
   }));
   const thisWeek = ws === weekStart(today);
-  const exportOld = entries.length && (!meta.lastExportAt || daysBetween(meta.lastExportAt, today) > 14);
+  const firstLog = entries.reduce((m, e) => (e.date < m ? e.date : m), today);
+  const exportOld = entries.length && daysBetween(meta.lastExportAt || firstLog, today) > 14;
 
   root.innerHTML = `<section class="hero">${bgHtml(heroBg)}
     <div class="top"><button class="iconbtn" data-w="-7" aria-label="Previous week">‹</button><span class="muted">${thisWeek ? 'This week' : `Week of ${shortDate(ws)}`}</span><button class="iconbtn" data-w="7" aria-label="Next week">›</button></div>

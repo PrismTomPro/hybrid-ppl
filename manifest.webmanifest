@@ -1,0 +1,16 @@
+{
+  "name": "Hybrid PPL",
+  "short_name": "Hybrid PPL",
+  "description": "Heavy PPL, kettlebells, arms and a weekly run, with last-time numbers for every set.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
