@@ -44,7 +44,8 @@ export async function renderHome(root, wsParam) {
   const today = todayIso();
   let meta = await getMeta();
   if (!meta.blockStart) meta = await setMeta({ blockStart: today });
-  const ws = wsParam || cycleStart(meta.blockStart, today);
+  // Before the program starts, show Cycle 1 (upcoming) rather than a "previous" cycle.
+  const ws = wsParam || (today < meta.blockStart ? meta.blockStart : cycleStart(meta.blockStart, today));
   const [entries, workouts, runs, walks] = await Promise.all([all('sets'), all('workouts'), all('runs'), all('walks')]);
   const xp = computeXp({ entries, workouts, runs, walks }), lv = levelInfo(xp), st = streak(workouts, today, meta.blockStart);
   const bw = blockCycle(meta.blockStart, ws), status = dayStatuses(ws, workouts, today);

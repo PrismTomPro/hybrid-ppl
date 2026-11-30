@@ -3,7 +3,8 @@ import { renderDay } from './ui/day.js';
 import { renderHome } from './ui/home.js';
 import { renderHistory } from './ui/history.js';
 import { renderSettings } from './ui/settings.js';
-import { requestPersist } from './db.js';
+import { requestPersist, getMeta, setMeta, all } from './db.js';
+import { todayIso } from './week.js';
 
 const root = document.getElementById('app');
 
@@ -20,8 +21,18 @@ async function route() {
   }
 }
 
+// The program starts Mon Nov 30 2026: move an untouched install's start date there (one time).
+const PROGRAM_START = '2026-11-30';
+async function startDateOnce() {
+  const meta = await getMeta();
+  if (meta.startFixed) return;
+  const hasData = (await all('sets')).length || (await all('runs')).length;
+  if (!hasData && todayIso() <= PROGRAM_START) await setMeta({ blockStart: PROGRAM_START, startFixed: true });
+  else await setMeta({ startFixed: true });
+}
+
 window.addEventListener('hashchange', () => { window.scrollTo(0, 0); route(); });
-route();
+startDateOnce().catch(console.error).finally(route);
 requestPersist();
 
 if ('serviceWorker' in navigator && (location.hostname !== 'localhost' || location.search.includes('sw'))) {
