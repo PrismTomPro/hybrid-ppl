@@ -16,6 +16,10 @@ export const photoThumb = id => (PHOTOS[id] ? `<span class="exph sm"><img src="$
 
 export function openPhoto(id) {
   if (!PHOTOS[id]) return;
+  if (PHOTOS[id].startsWith('wger-')) { // single drawing showing both positions
+    sheet(EXERCISES[id]?.name || '', `<img src="${src(id, 0)}" alt="How to do it" style="width:100%;border-radius:10px;background:#fff">`);
+    return;
+  }
   sheet(EXERCISES[id]?.name || '', `<div class="exbig"><figure><img src="${src(id, 0)}" alt="Start position"><figcaption class="muted">Start</figcaption></figure>
     <figure><img src="${src(id, 1)}" alt="End position"><figcaption class="muted">Finish</figcaption></figure></div>`);
 }

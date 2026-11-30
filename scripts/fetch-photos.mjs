@@ -10,7 +10,7 @@ const base = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/ex
 const outDir = join(root, 'img/ex');
 await mkdir(outDir, { recursive: true });
 
-const unique = [...new Set(Object.values(map))];
+const unique = [...new Set(Object.values(map))].filter(id => !id.startsWith('wger-')); // wger photos are added by hand
 let fetched = 0;
 for (const id of unique) {
   for (const frame of [0, 1]) {

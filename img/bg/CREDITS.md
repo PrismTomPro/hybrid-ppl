@@ -13,4 +13,6 @@
 | run | https://unsplash.com/photos/1679769177248-727f4d1047a5 (image: https://images.unsplash.com/photo-1679769177248-727f4d1047a5) |
 | rest | https://unsplash.com/photos/1576913105965-1d0b6a19a482 (image: https://images.unsplash.com/photo-1576913105965-1d0b6a19a482) |
 
-**Exercise photos** (`img/ex/`) are from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas, released into the public domain (Unlicense). The mapping is in `scripts/exercise-photos.json`; some substitutes share the closest available photo.
+**Exercise photos** (`img/ex/`) are from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) by yuhonas, released into the public domain (Unlicense). The mapping is in `scripts/exercise-photos.json`; photos are only used where they show the exact exercise.
+
+Three exercise drawings are from [wger](https://wger.de) under CC BY-SA 4.0: Reverse Nordic Curl (wger.de/en/exercise/909), Kettlebell Swing (wger.de/en/exercise/960), One-handed Kettlebell Curls (wger.de/en/exercise/975). Resized and placed on a white background.

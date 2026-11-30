@@ -117,5 +117,8 @@
  "single-arm-kb-clean": "One-Arm_Kettlebell_Clean",
  "kb-dead-clean": "Kettlebell_Dead_Clean",
  "double-front-rack-kb-squat": "Front_Squats_With_Two_Kettlebells",
- "farmer-carry": "Farmers_Walk"
+ "farmer-carry": "Farmers_Walk",
+ "reverse-nordic": "wger-909",
+ "two-hand-kb-swing": "wger-960",
+ "kb-curl": "wger-975"
 }
