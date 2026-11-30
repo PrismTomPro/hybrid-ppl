@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { EXERCISES, DAYS, BANNED, dayById, slotById } from '../src/program.js';
+
+const allSlots = () => DAYS.flatMap(d => d.slots.map(s => ({ day: d, slot: s })));
+
+test('every day has a unique id and DAYS has 7 entries with weekdays 0..6', () => {
+  assert.equal(DAYS.length, 7);
+  assert.equal(new Set(DAYS.map(d => d.id)).size, 7);
+  assert.deepEqual(DAYS.map(d => d.weekday), [0, 1, 2, 3, 4, 5, 6]);
+});
+
+test('every slot has 3 or 4 options (main + 2-3 subs) and every option exists in EXERCISES', () => {
+  for (const { slot } of allSlots()) {
+    assert.ok(slot.options.length >= 3 && slot.options.length <= 4, `${slot.id} has ${slot.options.length} options`);
+    for (const id of slot.options) assert.ok(EXERCISES[id], `${slot.id}: unknown exercise ${id}`);
+  }
+});
+
+test('no option anywhere is in BANNED', () => {
+  for (const { slot } of allSlots()) for (const id of slot.options) assert.ok(!BANNED.includes(id), `${slot.id} offers ${id}`);
+  for (const id of BANNED) assert.equal(EXERCISES[id], undefined);
+});
+
+test('slot ids are unique across all days', () => {
+  const ids = allSlots().map(x => x.slot.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('main slots and increments', () => {
+  const main = id => dayById(id).slots.find(s => s.scheme === 'main').options[0];
+  assert.equal(main('legs'), 'back-squat');
+  assert.equal(main('push'), 'low-incline-barbell-press');
+  assert.equal(main('pull'), 'conventional-deadlift');
+  assert.equal(EXERCISES['low-incline-barbell-press'].increment, 5);
+  assert.equal(EXERCISES['back-squat'].increment, 10);
+  assert.equal(EXERCISES['conventional-deadlift'].increment, 10);
+});
+
+test('only kbA has run: true', () => {
+  assert.deepEqual(DAYS.filter(d => d.run).map(d => d.id), ['kbA']);
+});
+
+test('slotById finds a slot and its day', () => {
+  const { day, slot } = slotById('push-incline');
+  assert.equal(day.id, 'push');
+  assert.equal(slot.options[0], 'low-incline-barbell-press');
+});

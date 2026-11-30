@@ -1,0 +1,9 @@
+{
+  "name": "hybrid-ppl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node scripts/serve.mjs"
+  }
+}
